@@ -124,6 +124,7 @@ uwsc_client_create(const uwsc_client_config_t *config)
 		client->ping_timeout = config->ping_timeout;
 		client->reconnect_timeout = config->reconnect_timeout;
 		client->ssl_verify = config->ssl_verify;
+		client->ssl_ca_only = config->ssl_ca_only;
 
 		if (config->ca_cert_path)
 			client->ca_cert_path = xstrdup(config->ca_cert_path);

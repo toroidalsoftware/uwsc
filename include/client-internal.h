@@ -55,6 +55,8 @@ struct uwsc_client_config {
 	uint32_t reconnect_timeout;
 	bool ssl_verify;
 	bool ssl_verify_hostname;
+	/* trust ca_cert_path alone, not the system store */
+	bool ssl_ca_only;
 	char *ca_cert_path;
 	char **protocols;
 	size_t protocol_count;
@@ -100,6 +102,7 @@ struct uwsc_client {
 	uint32_t ping_timeout;
 	uint32_t reconnect_timeout;
 	bool ssl_verify;
+	bool ssl_ca_only;
 	char *ca_cert_path;
 	char *user_agent;
 

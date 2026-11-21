@@ -119,8 +119,16 @@ uwsc_ssl_create_client(uwsc_client_t *client)
 		return NULL;
 	}
 
-	/* Set default certificate paths */
-	SSL_CTX_set_default_verify_paths(ssl_ctx);
+	/* The system store, unless the caller trusts its own CA alone. With
+	 * ca_only and no CA there is nothing to trust: refuse rather than
+	 * fall back to the system store. */
+	if (!client->ssl_ca_only) {
+		SSL_CTX_set_default_verify_paths(ssl_ctx);
+	} else if (!client->ca_cert_path) {
+		uwsc_log_err(NULL, "ca_only is set but no CA certificate was given");
+		SSL_CTX_free(ssl_ctx);
+		return NULL;
+	}
 
 	/* Set SSL mode for non-blocking I/O */
 	SSL_CTX_set_mode(ssl_ctx, SSL_MODE_ENABLE_PARTIAL_WRITE);

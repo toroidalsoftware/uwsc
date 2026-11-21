@@ -402,6 +402,7 @@ static uc_value_t *uc_ws_connect(uc_vm_t *vm, size_t nargs)
 	uc_value_t *idle_timeout_val = NULL;
 	uc_value_t *reconnect_timeout_val = NULL;
 	uc_value_t *ca_cert_val = NULL;
+	uc_value_t *ca_only_val = NULL;
 	if (config_obj) {
 		args_get_named(vm, 1,
 			"connection_timeout", UC_INTEGER, OPTIONAL, &timeout_val,
@@ -410,6 +411,7 @@ static uc_value_t *uc_ws_connect(uc_vm_t *vm, size_t nargs)
 			"reconnect_timeout", UC_INTEGER, OPTIONAL, &reconnect_timeout_val,
 			"ssl_verify", UC_BOOLEAN, OPTIONAL, &ssl_verify_val,
 			"ca_cert", UC_STRING, OPTIONAL, &ca_cert_val,
+			"ca_only", UC_BOOLEAN, OPTIONAL, &ca_only_val,
 			"user_agent", UC_STRING, OPTIONAL, &user_agent_val,
 			"protocol", UC_STRING, OPTIONAL, &protocol_val,
 			"on_connect", UC_CLOSURE, OPTIONAL, &on_connect_val,
@@ -459,6 +461,9 @@ static uc_value_t *uc_ws_connect(uc_vm_t *vm, size_t nargs)
 		if (ca_cert)
 			conn->config.ca_cert_path = xstrdup(ca_cert);
 	}
+
+	/* ca_only: trust ca_cert alone, never the system store */
+	conn->config.ssl_ca_only = ca_only_val ? ucv_boolean_get(ca_only_val) : false;
 
 	if (user_agent_val) {
 		user_agent = ucv_string_get(user_agent_val);
